@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ToDo List</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>ToDo List</h1>
+      <p class="subtitle">დაგეგმე შენი დღე</p>
+    </header>
+
+    <form class="add-form" action="{{ url_for('add') }}" method="post">
+      <input
+        type="text"
+        name="title"
+        placeholder="ახალი ამოცანა..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit">დამატება</button>
+    </form>
+
+    <ul class="todo-list">
+      {% for todo in todos %}
+      <li class="todo-item {% if todo.done %}done{% endif %}">
+        <form action="{{ url_for('toggle', todo_id=todo.id) }}" method="post" class="toggle-form">
+          <button type="submit" class="check-btn" aria-label="Toggle">
+            {% if todo.done %}✓{% else %}○{% endif %}
+          </button>
+        </form>
+        <span class="todo-title">{{ todo.title }}</span>
+        <form action="{{ url_for('delete', todo_id=todo.id) }}" method="post" class="delete-form">
+          <button type="submit" class="delete-btn" aria-label="Delete">×</button>
+        </form>
+      </li>
+      {% else %}
+      <li class="empty-state">ამოცანები ჯერ არ გაქვს. დაამატე პირველი!</li>
+      {% endfor %}
+    </ul>
+
+    {% if todos %}
+    <footer class="stats">
+      {{ todos|selectattr('done')|list|length }} / {{ todos|length }} შესრულებული
+    </footer>
+    {% endif %}
+  </div>
+</body>
+</html>
