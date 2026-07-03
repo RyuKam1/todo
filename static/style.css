@@ -7,7 +7,7 @@
 }
 
 body {
-  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: Courier, monospace;
   background: #9DB4AB;
   min-height: 100vh;
   display: flex;
@@ -31,7 +31,7 @@ header {
 }
 
 header h1 {
-  font-size: 2rem;
+  font-size: 2.5rem;
   color: #878E76;
   font-weight: 700;
 }
