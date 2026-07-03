@@ -8,7 +8,7 @@
 
 body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #9DB4AB;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -19,7 +19,7 @@ body {
 .container {
   background: #fff;
   border-radius: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  box-shadow: 6px 10px 0px 3px #8D9D90;
   width: 100%;
   max-width: 520px;
   padding: 2rem;
@@ -32,7 +32,7 @@ header {
 
 header h1 {
   font-size: 2rem;
-  color: #2d3748;
+  color: #878E76;
   font-weight: 700;
 }
 
@@ -64,7 +64,7 @@ header h1 {
 
 .add-form button {
   padding: 0.75rem 1.25rem;
-  background: #667eea;
+  background: #ABC4A1;
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -76,7 +76,7 @@ header h1 {
 }
 
 .add-form button:hover {
-  background: #5a67d8;
+  background: #BBDB9B;
 }
 
 .todo-list {
@@ -108,7 +108,7 @@ header h1 {
   background: transparent;
   cursor: pointer;
   font-size: 0.85rem;
-  color: #667eea;
+  color: #BBDB9B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -117,13 +117,13 @@ header h1 {
 }
 
 .todo-item.done .check-btn {
-  background: #667eea;
-  border-color: #667eea;
+  background: #BBDB9B;
+  border-color: #BBDB9B;
   color: #fff;
 }
 
 .check-btn:hover {
-  border-color: #667eea;
+  border-color: #878E76;
 }
 
 .todo-title {
